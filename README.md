@@ -9,7 +9,16 @@ Requires Python 3.10 or newer. Wireshark optional, but recommended for viewing c
 
 ```bash
 git clone https://github.com/leahkvares/ble-cert-auth.git && cd ble-cert-auth
+```
+
+```bash
 python3 -m venv .venv
+```
+
+```bash
 source .venv/bin/activate
+```
+
+```bash
 pip install -r requirements.txt
 ```
