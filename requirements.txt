@@ -1,0 +1,2 @@
+bumble==0.0.236
+cryptography>=46
