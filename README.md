@@ -1,5 +1,5 @@
 # ble-cert-auth
-CSEC 472 Final Project by [Leah Kvares](https://github.com/leahkvares), [Oleksandr Maniukhin](https://github.com/sandrinus), [Nick Prokhorenko](https://github.com/moos3-ink)), & [Caroline Richards](https://github.com/nixandruin).
+CSEC 472 Final Project by [Leah Kvares](https://github.com/leahkvares), [Oleksandr Maniukhin](https://github.com/sandrinus), [Nick Prokhorenko](https://github.com/moos3-ink), & [Caroline Richards](https://github.com/nixandruin).
 
 Certificate-based mutual authentication for Bluetooth Low Energy (BLE), tested on simulated devices with [Bumble](https://google.github.io/bumble).
 
