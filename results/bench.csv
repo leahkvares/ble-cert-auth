@@ -1,0 +1,5 @@
+algorithm,cert_bytes,sig_bytes,cert_ll_packets_dl27,cert_ll_packets_dl251,sign_ms,verify_ms
+ECDSA P-256,341,72,13,2,0.015,0.042
+Ed25519,278,64,11,2,0.014,0.034
+RSA-2048,739,256,28,3,0.389,0.015
+ML-DSA-44,3939,2420,146,16,0.225,0.046

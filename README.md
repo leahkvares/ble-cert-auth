@@ -5,7 +5,7 @@ Certificate-based mutual authentication for Bluetooth Low Energy (BLE), tested o
 
 ## Setup
 
-Requires Python 3.10 or newer. Wireshark optional, but recommended for viewing captures.
+Requires Python 3.11 or newer (Bumble 0.0.236 needs 3.11+). Wireshark optional, but recommended for viewing captures.
 
 ```bash
 git clone https://github.com/leahkvares/ble-cert-auth.git && cd ble-cert-auth

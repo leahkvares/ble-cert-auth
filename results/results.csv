@@ -1,0 +1,19 @@
+test_id,scenario,kind,mode,expected,observed,verdict,initiator,initiator_result,responder,responder_result,auth_ms
+L0,Certificates without pairing,legit,unbound,authenticated,authenticated,PASS,Alice's phone,authenticated,Bob's watch,authenticated,4.9
+L1,Certificates after Just Works pairing,legit,bound,authenticated,authenticated,PASS,Alice's phone,authenticated,Bob's watch,authenticated,3.3
+L2,Certificates after Just Works pairing,legit,unbound,authenticated,authenticated,PASS,Alice's phone,authenticated,Bob's watch,authenticated,3.3
+A0,"Just Works MITM, no certificate layer",attack,none,attack succeeds,attack succeeds,PASS,Alice's phone,paired with Trudy over Just Works (encrypted=True); nothing detects her,Bob's watch,paired with Trudy over Just Works (encrypted=True); nothing detects her,
+A1,Relay MITM,attack,unbound,attack succeeds,attack succeeds,PASS,Alice's phone,authenticated,Bob's watch,authenticated,5.6
+A2,Relay MITM,attack,bound,attack blocked,attack blocked,PASS,Alice's phone,Challenge-response failed (signature does not match this challenge and link),Bob's watch,Challenge-response failed (signature does not match this challenge and link),6.8
+A3a,Impersonation with own valid certificate (to Alice),attack,bound,attack blocked,attack blocked,PASS,Alice's phone,"Unexpected device identity: got ""Trudy's MITM"", expected ""Bob's watch""",Trudy as Bob,"Peer rejected authentication: Unexpected device identity: got ""Trudy's MITM"", expected ""Bob's watch""",2.3
+A3b,Impersonation with own valid certificate (to Bob),attack,bound,attack blocked,attack blocked,PASS,Trudy as Alice,"Peer rejected authentication: Unexpected device identity: got ""Trudy's MITM"", expected ""Alice's phone""",Bob's watch,"Unexpected device identity: got ""Trudy's MITM"", expected ""Alice's phone""",2.3
+A4,Rogue CA with the same name,attack,bound,attack blocked,attack blocked,PASS,Alice's phone,Certificate signature does not verify under a trusted CA,Trudy as Bob,Certificate signature does not verify under a trusted CA,2.4
+A5,Cloned certificate without the private key,attack,bound,attack blocked,attack blocked,PASS,Alice's phone,Challenge-response failed (signature does not match this challenge and link),Trudy as Bob,authenticated,4.0
+A6,Expired certificate,attack,bound,attack blocked,attack blocked,PASS,Alice's phone,Certificate expired or not yet valid,Bob (expired),Peer rejected authentication: Certificate expired or not yet valid,2.3
+A7,Revoked certificate,attack,bound,attack blocked,attack blocked,PASS,Alice's phone,Certificate has been revoked,Bob (revoked),Peer rejected authentication: Certificate has been revoked,2.2
+A8,Stolen private key,attack,bound,attack succeeds,attack succeeds,PASS,Alice's phone,authenticated,Trudy as Bob,authenticated,3.8
+A9,"Downgrade to plain Just Works, permissive policy",attack,bound,attack succeeds,attack succeeds,PASS,Alice's phone,fell back to plain Just Works (L2capError: no certificate service),Trudy as Bob,-,
+A10,"Downgrade to plain Just Works, strict policy",attack,bound,attack blocked,attack blocked,PASS,Alice's phone,"rejected: peer offers no certificate service, strict policy (L2capError)",Trudy as Bob,-,
+A11,Replayed signature from an earlier session,attack,bound,attack blocked,attack blocked,PASS,Alice's phone,Challenge-response failed (signature does not match this challenge and link),Trudy as Bob,authenticated,3.6
+A12,Relay that extends range (20 ms per packet),attack,bound,attack succeeds,attack succeeds,PASS,Alice's phone,authenticated,Bob's watch,authenticated,130.4
+A13,Challenge before certificate (signing oracle),attack,bound,attack blocked,attack blocked,PASS,Trudy,-,Bob's watch,Bob refused: Challenge received before the peer's certificate was verified,
